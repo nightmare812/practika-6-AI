@@ -1,0 +1,36 @@
+@startuml dialog-states
+title Автомат состояний диалога (СПТ-T30-SW-01)
+
+skinparam defaultFontName "Noto Sans SC"
+
+[*] --> Received : турист отправил вопрос
+Received : создание записи диалога,
+Received : сохранение канала и текста
+
+Received --> Recognition : сообщение принято C-01
+Recognition : определение типа вопроса
+
+Recognition --> DataFetch : вопрос типовой
+DataFetch : C-03 запрашивает систему бронирования (INT-01)
+
+Recognition --> Escalated : вопрос сложный /\nне распознан (FR-04)
+DataFetch --> Escalated : сбой получения данных:\nтаймаут 5 с / бронь не найдена /\nсистемная ошибка (FR-03)
+
+DataFetch --> Answered : данные получены полностью (INT-01.2)
+Answered : C-01 собирает ответ (FR-02),
+Answered : C-02 отправляет туристу
+
+Answered --> Closed : ответ отправлен,\nдиалог закрыт
+Closed : перевод в завершённые,\nсохранение истории
+
+Escalated --> WaitingOperator : C-04 передал диалог в C-06
+WaitingOperator : показ истории и времени ожидания (UI-01)
+
+WaitingOperator --> OperatorReplied : оператор ввёл и отправил ответ
+OperatorReplied : C-02 отправляет ответ в исходный канал (FR-06),
+OperatorReplied : C-05 фиксирует время (OP-01)
+
+OperatorReplied --> Closed
+
+Closed --> [*]
+@enduml
