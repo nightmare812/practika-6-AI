@@ -1,0 +1,15 @@
+= T30. Туристическое обслуживание — комплект документации
+:toc: left
+:toclevels: 3
+:sectnums:
+
+Главный файл комплекта: собирает разделы из отдельных файлов через include::[].
+Правлю разделы в их файлах, этот файл трогаю только если добавляю/удаляю раздел.
+
+include::01-boundaries.adoc[leveloffset=+1]
+include::02-requirements.adoc[leveloffset=+1]
+include::03-model.adoc[leveloffset=+1]
+include::04-interfaces.adoc[leveloffset=+1]
+include::05-solution.adoc[leveloffset=+1]
+include::06-spt.adoc[leveloffset=+1]
+include::07-adr.adoc[leveloffset=+1]
