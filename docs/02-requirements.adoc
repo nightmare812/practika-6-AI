@@ -276,15 +276,15 @@
 
 |xref:FR-01[FR-01] Поведение системы
 |xref:FR-02[FR-02] - xref:FR-06[FR-06], xref:C-01[C-01] - xref:C-06[C-06]
-|Компоненты, контракт xref:INT-01[INT-01], модель components.puml
+|Компоненты, контракт xref:INT-01[INT-01], модель components.png
 
 |xref:FR-03[FR-03] Сбой интеграции
 |xref:INT-01.3[INT-01.3], xref:INT-01.4[INT-01.4], xref:R-02[R-02], xref:D-01[D-01]
-|Контракт xref:INT-01[INT-01], модель components.puml
+|Контракт xref:INT-01[INT-01], модель components.png
 
 |xref:FR-04[FR-04], xref:FR-06[FR-06] Эскалация
 |xref:C-04[C-04], xref:C-06[C-06], xref:UI-01.1[UI-01.1] - xref:UI-01.3[UI-01.3]
-|Макет xref:UI-01[UI-01], модель dialog-states.puml
+|Макет xref:UI-01[UI-01], модель process-detail.png
 
 |xref:NFR-01[NFR-01], xref:OP-01[OP-01] Показатели
 |xref:UI-01.3[UI-01.3]

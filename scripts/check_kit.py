@@ -17,7 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = sorted((ROOT / "docs").glob("*.adoc")) + [ROOT / "README.adoc"]
-PUMLS = sorted((ROOT / "models").glob("*.puml"))
+DRAWIO = ROOT / "models" / "process.drawio"          # единый исходник моделей
+MODEL_PNGS = sorted((ROOT / "models").glob("*.png"))
 
 # коды вида BR-01, FR-03, INT-01.2 и т.п. (АР-1 и ADR-T30-01 проверяются отдельно)
 ID_RE = re.compile(r"\b(BR|UR|FR|NFR|OP|BP|CON|INT|UI|R|A|C|D)-\d{2}(\.\d)?\b")
@@ -47,9 +48,9 @@ NEEDED = [
     "docs/t30-kit.adoc", "docs/01-boundaries.adoc", "docs/02-requirements.adoc",
     "docs/03-model.adoc", "docs/04-interfaces.adoc", "docs/05-solution.adoc",
     "docs/06-spt.adoc", "docs/07-adr.adoc",
-    "models/context.puml", "models/components.puml", "models/dialog-states.puml",
-    "models/context.png", "models/components.png", "models/dialog-states.png",
-    "models/process.drawio", "models/process-as-is.png", "models/process-to-be.png",
+    "models/process.drawio", "models/context.png", "models/components.png",
+    "models/process-as-is.png", "models/process-to-be.png",
+    "models/process-detail.png", "models/er-model.png",
     "scripts/build.sh", "scripts/check_kit.py",
 ]
 
@@ -77,11 +78,11 @@ def main():
         for code in collect_codes(t):
             used[code].append(f.name)
 
-    # исходники моделей тоже упоминают коды (подписи на диаграммах)
-    for f in PUMLS:
-        t = f.read_text(encoding="utf-8")
+    # исходник моделей тоже упоминает коды (подписи на схемах, латиницей)
+    if DRAWIO.exists():
+        t = DRAWIO.read_text(encoding="utf-8")
         for code in collect_codes(t):
-            used[code].append(f.name)
+            used[code].append(DRAWIO.name)
 
     # 1. дубликаты якорей
     dups = {k: v for k, v in defined.items() if len(v) > 1}
@@ -126,7 +127,7 @@ def main():
     L = []
     L.append(f"# Отчёт проверки комплекта T30 ({date.today():%d.%m.%Y})")
     L.append("")
-    L.append(f"Проверено файлов .adoc: {len(DOCS)}, моделей .puml: {len(PUMLS)}.")
+    L.append(f"Проверено файлов .adoc: {len(DOCS)}, моделей: 1 исходник drawio + {len(MODEL_PNGS)} png.")
     L.append("")
     L.append(f"1. Идентификаторы: якорей определено {len(defined)}, из них кодов артефактов "
              f"{len([k for k in defined if ID_RE.fullmatch(k) or ADR_RE.fullmatch(k)])}. "

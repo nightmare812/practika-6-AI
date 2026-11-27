@@ -24,12 +24,14 @@ t30-tourist-support/
 │   ├── 05-solution.adoc        -- потребность, решение, альтернативы
 │   ├── 06-spt.adoc             -- спецификация СПТ-T30-SW-01
 │   └── 07-adr.adoc             -- архитектурное решение, ADR-T30-01
-├── models/                     -- модели: исходники .puml/.drawio и картинки .png
-│   ├── context.puml / .png     -- контекстная диаграмма
-│   ├── components.puml / .png  -- схема компонентов
-│   ├── dialog-states.puml/.png -- состояния диалога
-│   └── process.drawio + process-as-is.png, process-to-be.png
-│                                -- диаграммы процесса as-is/to-be (из практики 3)
+├── models/                     -- модели: исходник drawio + экспорты png
+│   ├── process.drawio          -- единый исходник всех схем (мой файл из практики 3)
+│   ├── context.png             -- UML контекст: граница системы и акторы
+│   ├── components.png          -- UML компоненты: C-01..C-06 с требованиями
+│   ├── process-as-is.png       -- процесс as-is (ручная обработка)
+│   ├── process-to-be.png       -- процесс to-be (работа в контуре)
+│   ├── process-detail.png      -- схема to-be с детализацией C-01
+│   └── er-model.png            -- ER-модель данных
 ├── scripts/
 │   ├── build.sh                -- сборка HTML в build/
 │   └── check_kit.py            -- проверка идентификаторов и ссылок
@@ -50,13 +52,7 @@ t30-tourist-support/
 ./scripts/build.sh
 ----
 
-HTML появится в build/t30-kit.html. Картинки моделей лежат в models/, если надо перегенерировать их из исходников:
-
-----
-java -jar plantuml.jar -tpng models/*.puml
-----
-
-Диаграммы процесса (process-as-is.png, process-to-be.png) экспортируются из draw.io: открываешь models/process.drawio в https://app.diagrams.net, выделяешь нужную схему и Файл - Экспорт как - PNG.
+HTML появится в build/t30-kit.html. Картинки моделей - экспорты из drawio-исходника: открываешь models/process.drawio в https://app.diagrams.net, выделяешь нужный участок листа и делаешь Файл - Экспорт как - PNG.
 
 == Про идентификаторы
 
