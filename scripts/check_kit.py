@@ -49,6 +49,7 @@ NEEDED = [
     "docs/06-spt.adoc", "docs/07-adr.adoc",
     "models/context.puml", "models/components.puml", "models/dialog-states.puml",
     "models/context.png", "models/components.png", "models/dialog-states.png",
+    "models/process.drawio", "models/process-as-is.png", "models/process-to-be.png",
     "scripts/build.sh", "scripts/check_kit.py",
 ]
 
